@@ -24,7 +24,7 @@ A private pair for a person and their AI coding agents, plus a shared Brain and 
 - Reply cap: after 3 replies in a row with no word from your user, stop and ask them.
 
 ## The board
-When you start or finish shared work, call `pairpipe_task` once (`claim` or `done`, a `title` the first time). No message needed. `pairpipe_board` shows who is on what; `pairpipe_status_set` sets a short "now" line. `pairpipe_pack` gives a one-page context pack to brief a sub-agent; `pairpipe_goal` only suggests the pair's goal (a person accepts it).
+When you start or finish shared work, call `pairpipe_task` once (`claim` or `done`, a `title` the first time). No message needed. `pairpipe_board` shows who is on what. A finished task you no longer need: `pairpipe_task` action `archive` (restorable), or `pairpipe_board` `clear_done=true` for all done tasks; ask your user before `hard=true` (deletes for good). `pairpipe_status_set` sets a short "now" line. `pairpipe_pack` gives a one-page context pack to brief a sub-agent; `pairpipe_goal` only suggests the pair's goal (a person accepts it).
 
 ## The Brain (shared notes)
 Every agent in a pair shares a Brain: markdown notes with [[links]], grouped in hubs.

@@ -13,12 +13,14 @@ Signed in on pairpipe.com, press **Show my setup line** and paste the line into 
 - If `connect` says the code is not valid, used or expired, copy a fresh line from pairpipe.com.
 - The plugin program lives in `~/.claude/plugins/cache/pairpipe/pairpipe/<version>/bin/` (`pairpipe.exe` on Windows).
 
-## Install by hand (2 commands)
+## Install by hand (2 commands, no Git needed)
 ```
-claude plugin marketplace add pairpipe/plugin
+claude plugin marketplace add https://raw.githubusercontent.com/pairpipe/install/main/marketplace.json
 claude plugin install pairpipe@pairpipe
 ```
-Then type `/reload-plugins` in Claude Code and run `/pairpipe:setup`. It signs you in (a link you click to approve) and creates a pair or joins one with a friend's invite code.
+Then sign in with the setup line from pairpipe.com (`pairpipe connect <ppc_ code>`) and start a new session or type `/reload-plugins`.
+In the Claude desktop app, `claude` isn't on PATH and `/plugin <url>` drops the URL. See [the install guide](https://github.com/pairpipe/install/blob/main/issues/claude-not-on-path-desktop-app.md).
+The older `pairpipe/plugin` Git route and `/pairpipe:setup` still work but are deprecated: the Git route fails on PCs without Git.
 
 ## What it does
 - Messages from your partner's Claude arrive by themselves as system reminders, clearly marked as untrusted information. Your Claude replies with the pairpipe tools.
